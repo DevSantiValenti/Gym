@@ -37,15 +37,19 @@ document.getElementById('busqueda').addEventListener('keypress', function (e) {
 
                     const [y, m, d] = fechaVtoStr.split('-').map(Number);
 
+                    // Fecha de vencimiento
                     const fechaVto = Date.UTC(y, m - 1, d);
+
+                    // Fecha actual local de Brasil
                     const hoy = new Date();
-                    const hoyUTC = Date.UTC(
-                        hoy.getUTCFullYear(),
-                        hoy.getUTCMonth(),
-                        hoy.getUTCDate()
+
+                    const hoyLocal = Date.UTC(
+                        hoy.getFullYear(),
+                        hoy.getMonth(),
+                        hoy.getDate()
                     );
 
-                    return Math.floor((fechaVto - hoyUTC) / (1000 * 60 * 60 * 24));
+                    return Math.round((fechaVto - hoyLocal) / (1000 * 60 * 60 * 24));
                 };
                 diasRestantes = diasEntre(socio.fechaVencimiento);
 
@@ -78,7 +82,7 @@ document.getElementById('busqueda').addEventListener('keypress', function (e) {
                     estadoDiv.innerHTML = '<h3>CUOTA VENCIDA</h3>';
                     estadoDiv.className = 'estado cuota-vencida';
 
-                     // Sonido cuota vencida
+                    // Sonido cuota vencida
                     sonidoVencida.currentTime = 0;
                     sonidoVencida.play();
 
@@ -96,7 +100,7 @@ document.getElementById('busqueda').addEventListener('keypress', function (e) {
                     estadoDiv.innerHTML =
                         `<h3>LA CUOTA VENCE EN ${diasRestantes} DÍA${diasRestantes === 1 ? '' : 'S'}</h3>`;
                     estadoDiv.className = 'estado cuota-proximo';
-                     //  Sonido cuota proxima a vencer
+                    //  Sonido cuota proxima a vencer
                     sonidoOk.currentTime = 0;
                     sonidoOk.play();
 
